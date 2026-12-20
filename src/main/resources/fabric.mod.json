@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "simplyseasons",
+  "version": "${version}",
+  "name": "Simply Seasons",
+  "description": "Seasons you can see and hear. Snow piles up and melts away, leaves change color and fall, lakes freeze, days grow longer and shorter, and every season has its own weather and sounds.",
+  "authors": ["${author}"],
+  "contact": {
+    "homepage": "https://modrinth.com/mod/simply-seasons"
+  },
+  "icon": "assets/simplyseasons/icon.png",
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.seasons.SeasonsMod"],
+    "client": ["com.seasons.client.SeasonsClient"],
+    "modmenu": ["com.seasons.client.compat.ModMenuEntry"]
+  },
+  "mixins": [
+    "simplyseasons.mixins.json",
+    { "config": "simplyseasons.client.mixins.json", "environment": "client" },
+    { "config": "simplyseasons.xaero.mixins.json", "environment": "client" },
+    { "config": "simplyseasons.dh.mixins.json", "environment": "client" }
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.0",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "cloth-config": "*",
+    "modmenu": "*"
+  }
+}

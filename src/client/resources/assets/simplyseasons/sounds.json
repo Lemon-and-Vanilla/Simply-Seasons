@@ -1,0 +1,36 @@
+{
+  "ambient.blizzard": {
+    "subtitle": "subtitles.seasons.blizzard",
+    "sounds": [
+      "minecraft:item/elytra/elytra_loop"
+    ]
+  },
+  "ambient.blizzard_gust": {
+    "subtitle": "subtitles.seasons.blizzard",
+    "sounds": [
+      "minecraft:ambient/nether/soulsand_valley/wind1",
+      "minecraft:ambient/nether/soulsand_valley/wind2",
+      "minecraft:ambient/nether/soulsand_valley/wind3",
+      "minecraft:ambient/nether/soulsand_valley/wind4"
+    ]
+  },
+  "ambient.breeze": {
+    "subtitle": "subtitles.seasons.breeze",
+    "sounds": [
+      "minecraft:ambient/nether/soulsand_valley/wind1",
+      "minecraft:ambient/nether/soulsand_valley/wind2",
+      "minecraft:ambient/nether/soulsand_valley/wind3",
+      "minecraft:ambient/nether/soulsand_valley/wind4"
+    ]
+  },
+  "ambient.crickets": {
+    "subtitle": "subtitles.seasons.crickets",
+    "sounds": [
+      { "name": "minecraft:block/firefly_bush/firefly_bush1", "attenuation_distance": 40 },
+      { "name": "minecraft:block/firefly_bush/firefly_bush7", "attenuation_distance": 40 },
+      { "name": "minecraft:block/firefly_bush/firefly_bush8", "attenuation_distance": 40 },
+      { "name": "minecraft:block/firefly_bush/firefly_bush9", "attenuation_distance": 40 },
+      { "name": "minecraft:block/firefly_bush/firefly_bush10", "attenuation_distance": 40 }
+    ]
+  }
+}

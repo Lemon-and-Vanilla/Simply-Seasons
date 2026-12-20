@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "seasons-dummy",
+  "version": "1.0.0",
+  "name": "Seasons Dummy Server",
+  "description": "Development only: fills a dedicated server with fake players and times its ticks.",
+  "environment": "server",
+  "entrypoints": { "main": ["com.seasons.dummy.DummyServer"] },
+  "mixins": ["seasons-dummy.mixins.json"],
+  "depends": { "fabric-api": "*" }
+}

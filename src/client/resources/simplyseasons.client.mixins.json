@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.seasons.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "BiomeColorMixin",
+    "BlockColorsMixin",
+    "WeatherEffectRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

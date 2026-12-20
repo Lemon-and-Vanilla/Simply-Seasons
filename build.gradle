@@ -1,0 +1,184 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+    id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+sourceSets {
+    // A dedicated server full of fake players, for timing. Never part of the mod's jar.
+    dummyserver
+}
+
+loom {
+    splitEnvironmentSourceSets()
+    mods {
+        "seasons" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+        "seasons-dummy" {
+            sourceSet sourceSets.dummyserver
+        }
+    }
+    // ./gradlew runDummyServer [-Pplayers=4] [-Pdistance=32] [-Pmemory=6G] [-PwithoutSeasons] [-Pstay]
+    //   -PserverMods=<folder>  also loads the mods in that folder, e.g. Distant Horizons and Lithium
+    //   -PnoMobs               no mobs, whose numbers differ from run to run and blur the timings
+    //   -Ppregen=64            Distant Horizons generates far terrain, this many chunks around, meanwhile
+    //   -Pseed=3               another world; every run uses the same one, so timings can be compared
+    //   -Pfar                  checks whether Distant Horizons' stored terrain follows the seasons instead
+    // Uses the EULA accepted in run/eula.txt. The world is kept outside the project, in the temp folder.
+    runs {
+        dummyServer {
+            server()
+            source sourceSets.dummyserver
+            runDir 'run'
+            programArgs '--universe', "${System.getProperty('java.io.tmpdir')}/seasons-dummy-server".toString(),
+                    '--world', 'dummy', '--port', '25599'
+            vmArgs "-Xmx${findProperty('memory') ?: '6G'}".toString(), "-Ddummy.players=${findProperty('players') ?: 1}".toString(),
+                    "-Ddummy.distance=${findProperty('distance') ?: 10}".toString()
+            if (project.hasProperty('withoutSeasons')) vmArg '-Dfabric.debug.disableModIds=seasons'
+            if (project.hasProperty('serverMods')) vmArg "-Dfabric.addMods=${project.property('serverMods')}".toString()
+            if (project.hasProperty('noMobs')) vmArg '-Ddummy.mobs=false'
+            if (project.hasProperty('pregen')) vmArg "-Ddummy.pregen=${project.property('pregen')}".toString()
+            if (project.hasProperty('seed')) vmArg "-Ddummy.seed=${project.property('seed')}".toString()
+            if (project.hasProperty('far')) vmArg '-Ddummy.far=true'
+            if (project.hasProperty('stay')) vmArg '-Ddummy.stay=true'
+        }
+    }
+}
+
+// Every dummy server run starts with a fresh world.
+tasks.matching { it.name == 'runDummyServer' }.configureEach {
+    doFirst { delete "${System.getProperty('java.io.tmpdir')}/seasons-dummy-server/dummy" }
+}
+
+repositories {
+    // Distant Horizons only comes from Modrinth.
+    exclusiveContent {
+        forRepository { maven { url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    // Only to compile the far terrain support against. Not part of the jar, and players don't need it.
+    clientCompileOnly "maven.modrinth:distanthorizons:${project.distant_horizons_version}"
+    // Only to compile the settings screen against: Cloth Config and Mod Menu, copied from a Modrinth profile.
+    clientCompileOnly fileTree('libs') { include 'cloth-config-*.jar', 'modmenu-*.jar' }
+}
+
+sourceSets.dummyserver {
+    compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+}
+
+processResources {
+    inputs.property "version", project.version
+    inputs.property "author", project.mod_author
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version, "author": project.mod_author
+    }
+}
+
+// The license goes in the jar, with the author filled in.
+tasks.named('jar') {
+    inputs.property "author", project.mod_author
+    from('LICENSE') {
+        rename { "LICENSE_simply-seasons" }
+        filter { it.replace('${author}', project.mod_author) }
+    }
+}
+if (project.mod_author == 'YOUR_NAME') logger.warn('mod_author in gradle.properties is still YOUR_NAME')
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 25
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+// Automated in-game checks: ./gradlew runClientGameTest (screenshots land in build/run/clientGameTest/screenshots)
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "seasons-gametest"
+        enableGameTests = false
+        enableClientGameTests = true
+        eula = true
+    }
+}
+
+// ./gradlew runClientGameTest -PwithXaero runs the tests with Xaero's World Map installed, taken
+// from the local Modrinth "Fabric 26.4" profile (XaeroMapTest is skipped without it).
+if (project.hasProperty('withXaero')) {
+    def xaero = fileTree("${System.getenv('APPDATA')}/ModrinthApp/profiles/Fabric 26.4/mods") { include 'xaeroworldmap-*.jar' }
+    dependencies {
+        gametestRuntimeOnly xaero
+    }
+}
+
+// ./gradlew runClientGameTest -PwithSodium runs the tests with Sodium, from the same profile.
+if (project.hasProperty('withSodium')) {
+    def sodium = fileTree("${System.getenv('APPDATA')}/ModrinthApp/profiles/Fabric 26.4/mods") { include 'sodium-fabric-*.jar' }
+    dependencies {
+        gametestRuntimeOnly sodium
+    }
+}
+
+// ./gradlew runClientGameTest -PwithCloth runs the tests with Cloth Config and Mod Menu (SettingsScreenTest
+// is skipped without them). Mod Menu's update check is switched off, so it stays off the internet.
+dependencies {
+    gametestCompileOnly fileTree('libs') { include 'cloth-config-*.jar', 'modmenu-*.jar' }
+}
+if (project.hasProperty('withCloth')) {
+    dependencies {
+        gametestRuntimeOnly fileTree('libs') { include 'cloth-config-*.jar', 'modmenu-*.jar' }
+    }
+    tasks.matching { it.name == 'runClientGameTest' }.configureEach {
+        doFirst {
+            def config = file('build/run/clientGameTest/config/modmenu.json')
+            config.parentFile.mkdirs()
+            config.text = '{"update_checker": false}'
+        }
+    }
+}
+
+// ./gradlew runClientGameTest -Ptests=AutumnLeavesTest,MeltTest runs only those tests.
+tasks.matching { it.name == 'runClientGameTest' }.configureEach {
+    if (project.hasProperty('tests')) jvmArgs "-Dseasons.tests=${project.property('tests')}"
+    // -Pjfr=some/file.jfr records a profile of the run (Java Flight Recorder).
+    if (project.hasProperty('jfr')) jvmArgs "-XX:StartFlightRecording=filename=${project.property('jfr')},settings=profile"
+}
+
+// ./gradlew runClientGameTest -PwithDh runs the tests with Distant Horizons (FarTerrainTest is
+// skipped without it). Its updater is switched off, so it never downloads a newer version.
+dependencies {
+    gametestCompileOnly "maven.modrinth:distanthorizons:${project.distant_horizons_version}"
+}
+if (project.hasProperty('withDh')) {
+    dependencies {
+        gametestRuntimeOnly "maven.modrinth:distanthorizons:${project.distant_horizons_version}"
+    }
+    tasks.matching { it.name == 'runClientGameTest' }.configureEach {
+        doFirst {
+            def config = file('build/run/clientGameTest/config/DistantHorizons.toml')
+            config.parentFile.mkdirs()
+            config.text = '_version = 6\n\n[client.advanced.autoUpdater]\n\tenableAutoUpdater = false\n'
+        }
+        // -PfarDistance=256 draws that many chunks out.
+        if (project.hasProperty('farServerOnly')) jvmArgs '-Dseasons.farServerOnly=true'
+        if (project.hasProperty('farDistance')) jvmArgs "-Dseasons.farDistance=${project.property('farDistance')}"
+    }
+}

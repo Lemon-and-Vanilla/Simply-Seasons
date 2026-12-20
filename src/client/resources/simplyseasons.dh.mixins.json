@@ -1,0 +1,15 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.seasons.client.compat.dh",
+  "plugin": "com.seasons.client.compat.CompatMixinPlugin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "DhBlockColorMixin",
+    "DhColumnMixin",
+    "DhTintGetterMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}
