@@ -13,9 +13,8 @@ _Last updated 2026-12-16._
 
 ## Before the Modrinth upload
 
-- [ ] Owner fills in `mod_author` in `gradle.properties` (still `YOUR_NAME`), then rebuild.
-- [ ] Run the game tests on the renamed mod (sounds and snowy-leaf textures moved). Held back on 2026-12-16
-      because a benchmark was running in `C:\mc-bench`.
+- [x] Author name `Benyeti` in `gradle.properties` (`mod_author`), jar rebuilt 2026-12-22.
+- [x] All game tests pass on 1.0.1 (2026-12-22).
 - [ ] Optional: gallery screenshots, taken in the owner's game.
 - [ ] Owner uploads, following `docs/modrinth/upload-checklist.md`.
 

@@ -4,8 +4,7 @@ Everything to fill in on modrinth.com, in the order Modrinth asks for it.
 
 ## 1. Before uploading
 
-- [ ] Put your author name in `gradle.properties` (`mod_author=`), then rebuild. It shows in the mod list and in
-      the license inside the jar. Until then the jar says `YOUR_NAME`.
+- [x] Author name: `Benyeti` (`mod_author` in `gradle.properties`). It shows in the mod list and in the license inside the jar.
 
 ## 2. Create the project
 
