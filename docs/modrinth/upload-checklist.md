@@ -38,9 +38,9 @@ screen. Your resource pack changes how leaves look, so take them without it, or 
 
 | Field | Value |
 |---|---|
-| File | `build/libs/simply-seasons-1.0.0.jar` (not the `-sources` one) |
-| Version name | Simply Seasons 1.0.0 |
-| Version number | 1.0.0 |
+| File | `build/libs/simply-seasons-1.0.1.jar` (not the `-sources` one) |
+| Version name | Simply Seasons 1.0.1 |
+| Version number | 1.0.1 |
 | Release channel | Release, or Beta if you'd like players to know it's new |
 | Loaders | Fabric |
 | Game versions | 26.4 |

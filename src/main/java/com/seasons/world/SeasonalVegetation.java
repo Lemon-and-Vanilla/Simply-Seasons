@@ -63,11 +63,21 @@ public final class SeasonalVegetation {
         }
     }
 
+    /** What grew in naturally snowy land comes back at this many degrees Celsius: its summers peak at 7. */
+    private static final float COLD_LAND = 5f;
+
+    /** Whether plants buried by snow at {@code pos} grow back now. */
+    static boolean warmEnough(ServerLevel level, BlockPos pos, SeasonsConfig cfg) {
+        float needs = cfg.flowerBloomCelsius;
+        if (level.getBiome(pos).value().getBaseTemperature() < Temperature.FREEZING) needs = Math.min(needs, COLD_LAND);
+        return Temperature.celsiusAt(level, pos) >= needs;
+    }
+
     private static void restoreBuried(ServerLevel level, LevelChunk chunk, RandomSource random, SeasonsConfig cfg) {
         Map.Entry<Long, BlockState> entry = BuriedPlants.random(chunk, random);
         if (entry == null) return;
         BlockPos pos = BlockPos.of(entry.getKey());
-        if (Temperature.celsiusAt(level, pos) < cfg.flowerBloomCelsius) return;
+        if (!warmEnough(level, pos, cfg)) return;
         if (BuriedPlants.tryRestore(level, pos, entry.getValue())) {
             BuriedPlants.edit(chunk, m -> m.remove(entry.getKey()));
         }

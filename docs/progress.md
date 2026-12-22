@@ -4,7 +4,8 @@ _Last updated 2026-12-16._
 
 ## Where it stands
 
-- **Version:** Simply Seasons 1.0.0, built as `build/libs/simply-seasons-1.0.0.jar`. Not uploaded yet.
+- **Version:** Simply Seasons 1.0.1, built as `build/libs/simply-seasons-1.0.1.jar`. Not uploaded yet. Compared with 1.0.0 only one fix:
+  plants buried by snow in naturally snowy land grow back in summer (they waited for 8 C, its summers peak at 7; now 5 C is enough there).
 - **Features:** done. Calendar and climate, snow and ice, plants and colors, seasonal weather, day length,
   ambience, Distant Horizons and Xaero support, in-game settings (Mod Menu and Cloth Config).
 - **Test versions** went up to 1.0.31 under the old name and ID (`seasons`). Old worlds and settings carry over

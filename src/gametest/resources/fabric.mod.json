@@ -5,7 +5,7 @@
   "name": "Seasons Game Tests",
   "environment": "*",
   "entrypoints": {
-    "fabric-client-gametest": ["com.seasons.gametest.TemperatureMonitorTest", "com.seasons.gametest.SeasonalWorldTest", "com.seasons.gametest.MeltTest", "com.seasons.gametest.ReplayTest", "com.seasons.gametest.WinterFeaturesTest", "com.seasons.gametest.XaeroMapTest", "com.seasons.gametest.TickRateTest", "com.seasons.gametest.AutumnLeavesTest", "com.seasons.gametest.IceUnderLeavesTest", "com.seasons.gametest.TreeMeltTest", "com.seasons.gametest.SnowEdgeTest", "com.seasons.gametest.NewWorldTest", "com.seasons.gametest.ChunkRingTest", "com.seasons.gametest.FarTerrainTest", "com.seasons.gametest.AmbienceTest", "com.seasons.gametest.DayLengthTest", "com.seasons.gametest.SettingsScreenTest", "com.seasons.gametest.PerfTest"]
+    "fabric-client-gametest": ["com.seasons.gametest.TemperatureMonitorTest", "com.seasons.gametest.SeasonalWorldTest", "com.seasons.gametest.MeltTest", "com.seasons.gametest.ReplayTest", "com.seasons.gametest.WinterFeaturesTest", "com.seasons.gametest.XaeroMapTest", "com.seasons.gametest.TickRateTest", "com.seasons.gametest.AutumnLeavesTest", "com.seasons.gametest.IceUnderLeavesTest", "com.seasons.gametest.TreeMeltTest", "com.seasons.gametest.SnowEdgeTest", "com.seasons.gametest.NewWorldTest", "com.seasons.gametest.ChunkRingTest", "com.seasons.gametest.FarTerrainTest", "com.seasons.gametest.AmbienceTest", "com.seasons.gametest.DayLengthTest", "com.seasons.gametest.SettingsScreenTest", "com.seasons.gametest.SnowyLandPlantsTest", "com.seasons.gametest.PerfTest"]
   },
   "depends": { "simplyseasons": "*" }
 }

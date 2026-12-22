@@ -12,6 +12,9 @@ change, rerun the failing test alone a few times and compare with the previous v
 - **FarTerrainTest** with Distant Horizons ("far terrain is redrawn though nothing changed", 2 redraws, limit 1):
   failed 1 of 2 on 1.0.29 and 2 of 3 on 1.0.30. Likely cause: the test thaws at 16x, so far lakes still change
   in its "quiet" minute. Not fixed.
+- **SeasonalWorldTest** ("Hot biome mid-winter should be about 55 F: 99.98"): seen once, 2026-12-22, with other games running. In
+  single-player the player's game and the server share one calendar. Right after a jump in time the player's side still has the old
+  clock and sets the season back for up to a second, and the test looked just then. In 1.0.0 too; harmless in play.
 - **MeltTest** used to fail now and then (it looked too rarely to catch the half-melted pond). Fixed 2026-12-13
   (12 of 12 passed since), so a failure there now deserves a real look.
 

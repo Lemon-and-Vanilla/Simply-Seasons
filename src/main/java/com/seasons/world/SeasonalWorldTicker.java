@@ -954,7 +954,7 @@ public final class SeasonalWorldTicker {
             BuriedPlants.edit(chunk, m -> m.remove(ground.asLong()));
         }
         BlockState plant = buried.get(pos.asLong());
-        if (plant == null || Temperature.celsiusAt(level, pos) < cfg.flowerBloomCelsius) return;
+        if (plant == null || !SeasonalVegetation.warmEnough(level, pos, cfg)) return;
         if (BuriedPlants.tryRestore(level, pos, plant)) BuriedPlants.edit(chunk, m -> m.remove(pos.asLong()));
     }
 
